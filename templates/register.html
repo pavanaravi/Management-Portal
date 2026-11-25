@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Register | Student Portal{% endblock %}
+
+{% block auth_content %}
+<div class="auth-page">
+
+    <div class="auth-decoration">
+        <div class="auth-brand">
+            <span class="brand-mark">S</span>
+            Student Portal
+        </div>
+
+        <div class="auth-message">
+            <span class="eyebrow light">START YOUR JOURNEY</span>
+            <h1>Make space for <em>what's next.</em></h1>
+            <p>Create your student account and organize your academic life.</p>
+        </div>
+
+        <div class="auth-foot">Learn. Track. Grow.</div>
+    </div>
+
+    <div class="auth-form-wrap">
+        <form class="auth-form" method="POST">
+            <span class="eyebrow">GET STARTED</span>
+            <h2>Create your account</h2>
+            <p class="muted">Fill in your details to register.</p>
+
+            <label>Full name</label>
+            <input name="name" placeholder="Your full name" required>
+
+            <label>Email address</label>
+            <input type="email" name="email"
+                   placeholder="you@example.com" required>
+
+            <label>Course</label>
+            <select name="course_id" required>
+                <option value="">Choose your course</option>
+                {% for course in courses %}
+                    <option value="{{ course.id }}">{{ course.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   minlength="6" placeholder="At least 6 characters" required>
+
+            <button class="btn btn-primary full" type="submit">
+                Create account →
+            </button>
+
+            <p class="auth-switch">
+                Already registered?
+                <a href="{{ url_for('login') }}">Sign in</a>
+            </p>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

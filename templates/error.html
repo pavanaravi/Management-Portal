@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Error | Student Portal{% endblock %}
+{% block page_heading %}Error{% endblock %}
+
+{% block content %}
+
+<div class="panel empty-state">
+    <div class="error-code">{{ code }}</div>
+    <h2>Something went wrong</h2>
+    <p class="muted">{{ message }}</p>
+
+    <a class="btn btn-primary" href="{{ url_for('index') }}">
+        Back to dashboard
+    </a>
+</div>
+
+{% endblock %}

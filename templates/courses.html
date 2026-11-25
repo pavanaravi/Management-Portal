@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Courses | Student Portal{% endblock %}
+{% block page_heading %}Courses{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">LEARNING</span>
+        <h1>Courses</h1>
+        <p class="muted">Browse courses and manage enrolments.</p>
+    </div>
+</div>
+
+{% if session.get('role') == 'admin' %}
+
+<form class="panel inline-form" method="POST">
+
+    <div class="field grow">
+        <label>Course name</label>
+        <input name="name" placeholder="Course name" required>
+    </div>
+
+    <div class="field grow">
+        <label>Description</label>
+        <input name="description" placeholder="Course description">
+    </div>
+
+    <button class="btn btn-primary" type="submit">+ Add course</button>
+
+</form>
+
+<div class="panel">
+    <div class="panel-head">
+        <h3>Course catalogue</h3>
+    </div>
+
+    <div class="course-grid">
+        {% for c in courses %}
+        <div class="course-card">
+            <div class="course-icon">▤</div>
+            <h3>{{ c.name }}</h3>
+            <p>{{ c.description or 'Course information' }}</p>
+
+            <form method="POST"
+                  action="{{ url_for('delete_course', course_id=c.id) }}"
+                  onsubmit="return confirm('Delete this course?')">
+
+                <button class="action-link danger-link" type="submit">
+                    Delete course
+                </button>
+            </form>
+        </div>
+        {% else %}
+        <p>No courses available.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-head">
+        <h3>Student enrolments</h3>
+    </div>
+
+    {% if enrolled %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Enrolled on</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for e in enrolled %}
+                <tr>
+                    <td>{{ e.student_name }}</td>
+                    <td>{{ e.course_name }}</td>
+                    <td>{{ e.enrolled_at[:10] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty-state">No enrolments yet.</div>
+    {% endif %}
+</div>
+
+{% else %}
+
+<div class="course-grid">
+    {% for c in courses %}
+    <div class="course-card">
+        <div class="course-icon">▤</div>
+        <h3>{{ c.name }}</h3>
+        <p>{{ c.description or 'Course information' }}</p>
+
+        <form method="POST">
+            <input type="hidden" name="course_id" value="{{ c.id }}">
+            <button class="btn btn-outline full" type="submit">
+                Enrol in course
+            </button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="panel">
+    <h3>My enrolled courses</h3>
+
+    {% if enrolled %}
+    <ul class="simple-list">
+        {% for c in enrolled %}
+        <li>{{ c.name }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+        <div class="empty-state">You have not enrolled in any additional courses yet.</div>
+    {% endif %}
+</div>
+
+{% endif %}
+
+{% endblock %}

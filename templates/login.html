@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Student Portal{% endblock %}
+
+{% block auth_content %}
+<div class="auth-page">
+
+    <div class="auth-decoration">
+        <div class="auth-brand">
+            <span class="brand-mark">S</span>
+            Student Portal
+        </div>
+
+        <div class="auth-message">
+            <span class="eyebrow light">YOUR CAMPUS, CONNECTED</span>
+            <h1>Everything you need to move <em>forward.</em></h1>
+            <p>
+                One simple space for your courses, attendance
+                and academic documents.
+            </p>
+        </div>
+
+        <div class="auth-foot">A smarter way to manage student life.</div>
+    </div>
+
+    <div class="auth-form-wrap">
+        <form class="auth-form" method="POST">
+            <span class="eyebrow">WELCOME BACK</span>
+            <h2>Sign in to your account</h2>
+            <p class="muted">Enter your details to continue.</p>
+
+            <label>Email address</label>
+            <input type="email" name="email"
+                   placeholder="you@example.com" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button class="btn btn-primary full" type="submit">
+                Sign in →
+            </button>
+
+            <p class="auth-switch">
+                New to the portal?
+                <a href="{{ url_for('register') }}">Create an account</a>
+            </p>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

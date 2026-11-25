@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Attendance | Student Portal{% endblock %}
+{% block page_heading %}Attendance{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">TRACKING</span>
+        <h1>Attendance</h1>
+        <p class="muted">View and manage daily attendance records.</p>
+    </div>
+</div>
+
+{% if session.get('role') == 'admin' %}
+
+<form class="panel inline-form" method="POST">
+
+    <div class="field grow">
+        <label>Student</label>
+        <select name="student_id" required>
+            <option value="">Select student</option>
+            {% for s in student_options %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Date</label>
+        <input type="date"
+               name="attendance_date"
+               value="{{ today }}"
+               required>
+    </div>
+
+    <div class="field">
+        <label>Status</label>
+        <select name="status">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+    </div>
+
+    <button class="btn btn-primary" type="submit">
+        Save attendance
+    </button>
+
+</form>
+
+{% endif %}
+
+<div class="panel">
+
+    <div class="panel-head">
+        <h3>
+            {% if session.get('role') == 'admin' %}
+                Attendance register
+            {% else %}
+                My attendance
+            {% endif %}
+        </h3>
+        <span class="muted">{{ records|length }} record(s)</span>
+    </div>
+
+    {% if records %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    {% if session.get('role') == 'admin' %}
+                    <th>Student</th>
+                    {% endif %}
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    {% if session.get('role') == 'admin' %}
+                    <td>{{ r.student_name }}</td>
+                    {% endif %}
+
+                    <td>{{ r.attendance_date }}</td>
+
+                    <td>
+                        <span class="pill
+                            {% if r.status == 'Present' %}
+                                pill-green
+                            {% else %}
+                                pill-red
+                            {% endif %}">
+                            {{ r.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <div class="empty-state">No attendance records available.</div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+
+{% if session.get('user_id') %}
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="{{ url_for('index') }}">
+            <span class="brand-mark">S</span>
+            Student Portal
+        </a>
+
+        <p class="nav-caption">WORKSPACE</p>
+
+        <nav class="nav">
+            <a href="{{ url_for('index') }}">⌂ Dashboard</a>
+
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('students') }}">♙ Students</a>
+            {% endif %}
+
+            <a href="{{ url_for('courses') }}">▤ Courses</a>
+            <a href="{{ url_for('documents') }}">▧ Documents</a>
+            <a href="{{ url_for('attendance') }}">◷ Attendance</a>
+            <a href="{{ url_for('profile') }}">◎ My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-mini">
+                <div class="avatar">{{ session.get('name', 'U')[:1]|upper }}</div>
+                <div>
+                    <strong>{{ session.get('name') }}</strong>
+                    <small>{{ session.get('role')|title }}</small>
+                </div>
+            </div>
+            <a class="logout-link" href="{{ url_for('logout') }}">↪ Sign out</a>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+            <div>
+                <span class="top-eyebrow">LEARNING MANAGEMENT</span>
+                <strong>{% block page_heading %}Overview{% endblock %}</strong>
+            </div>
+            <div class="top-user">● {{ session.get('name') }}</div>
+        </header>
+
+        <section class="content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                        <button onclick="this.parentElement.remove()">×</button>
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer class="footer">
+            © 2026 Student Portal
+            <span>Made for better learning</span>
+        </footer>
+    </main>
+</div>
+
+{% else %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block auth_content %}{% endblock %}
+
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Student Portal{% endblock %}
+{% block page_heading %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">STUDENT MANAGEMENT</span>
+        <h1>{{ page_title }}</h1>
+        <p class="muted">Enter the student's account details.</p>
+    </div>
+
+    <a class="btn btn-outline" href="{{ url_for('students') }}">
+        ← Back
+    </a>
+</div>
+
+<form class="panel form-panel" method="POST">
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>Full name</label>
+            <input name="name"
+                   value="{{ student.name if student else '' }}"
+                   required>
+        </div>
+
+        <div class="field">
+            <label>Email address</label>
+            <input type="email"
+                   name="email"
+                   value="{{ student.email if student else '' }}"
+                   required>
+        </div>
+
+        <div class="field">
+            <label>Course</label>
+            <select name="course_id" required>
+                <option value="">Choose course</option>
+
+                {% for c in courses %}
+                <option value="{{ c.id }}"
+                    {% if student and student.course == c.name %}selected{% endif %}>
+                    {{ c.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label>
+                {% if student %}
+                    New password (optional)
+                {% else %}
+                    Temporary password
+                {% endif %}
+            </label>
+
+            <input type="password"
+                   name="password"
+                   minlength="6"
+                   {% if not student %}required{% endif %}
+                   placeholder="At least 6 characters">
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Save student</button>
+        <a class="btn btn-outline" href="{{ url_for('students') }}">Cancel</a>
+    </div>
+
+</form>
+
+{% endblock %}
